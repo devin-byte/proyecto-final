@@ -1,19 +1,23 @@
-const { Sequelize } = require('sequelize')
+
+const { Sequelize } = require('sequelize');
 
 const sequelize = new Sequelize(
-    'Funciones_Agregacion',
-    'root', 
-    '12345678',
+    'PROPROP',
+    'root',
+    '12345678', // pongan su contraceña de MySQL para que funcione
     {
         host: 'localhost',
-        port: 3306,
         dialect: 'mysql'
     }
+);
 
-)
+const conectarDB = async () => {
+    try {
+        await sequelize.authenticate();
+        console.log('Conexion a MySQL exitosa');
+    } catch (error) {
+        console.log('Error al conectar con MySQL:', error);
+    }
+};
 
-sequelize.authenticate()
-    .then(() => console.log('Conexion exitosa'))
-    .catch((errr) => console.log(errr))
-
-module.exports = sequelize
+module.exports = { sequelize, conectarDB };
