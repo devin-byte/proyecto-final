@@ -2,10 +2,19 @@ const express = require('express');
 const cors = require('cors');
 const sequelize = require('./db/connection');
 const Product = require('./models/Product');
+const favoritosRoutes = require('./routes/favoritos');
+const reservasRoutes = require('./routes/reservas');
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/favoritos', favoritosRoutes);
+app.use('/api/reservas', reservasRoutes);
+
+sequelize.sync({alter: true})
+.then(() => console.log('Tablas sincronizadas'))
+.catch(() => console.error('err'));
 
 // API 1: Valor total por tipo de producto
 app.get('/api/productos/valor-total', async (req, res) => {
