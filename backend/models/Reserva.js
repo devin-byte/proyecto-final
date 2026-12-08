@@ -20,8 +20,8 @@ const Reserva = sequelize.define('Reserva',{
       defaultValue: 'pendiente',
     },
   },
-  { tableName: "reservas",
-    timestamps: true },
-);
+  { tableName: 'reservas',
+    timestamps: true
+});
 
 module.exports = Reserva;
