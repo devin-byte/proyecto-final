@@ -1,5 +1,5 @@
 const { DataTypes } = require("sequelize");
-const sequelize = require("../db/connection");
+const { sequelize } = require('../db/connection');
 
 const Reserva = sequelize.define('Reserva',{
     id: { type: DataTypes.INTEGER,
