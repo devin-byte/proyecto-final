@@ -1,4 +1,4 @@
-const { Sequelize } = require('sequelize')
+const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
 const sequelize = new Sequelize(
@@ -9,13 +9,21 @@ const sequelize = new Sequelize(
         host: process.env.DB_HOST,
         port: process.env.DB_PORT,
         dialect: 'mysql',
+        dialectOptions: {
+            ssl: false,
+            allowPublicKeyRetrieval: true
+        },
         logging: false
     }
+);
 
-)
+const conectarDB = async () => {
+    try {
+        await sequelize.authenticate();
+        console.log('Conexion a MySQL exitosa');
+    } catch (error) {
+        console.log('Error al conectar con MySQL:', error);
+    }
+};
 
-sequelize.authenticate()
-    .then(() => console.log('Conexion exitosa'))
-    .catch((errr) => console.log(errr))
-
-module.exports = sequelize
+module.exports = { sequelize, conectarDB };
