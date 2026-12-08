@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../db/connection');
+const {sequelize} = require('../db/connection');
 
 const Pago = sequelize.define('Pago', {
   id_pago: {
