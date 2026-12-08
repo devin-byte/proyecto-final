@@ -1,6 +1,5 @@
 const express = require('express');
 const router = express.Router();
-
 const Reserva = require('../models/Reserva');
 
 // GET /api/reservas
@@ -13,11 +12,32 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/reservas/usuario/:usuario_id
-router.get('/usuario/:usuario_id', async (req, res) => {
+// GET /api/reservas/usuario/:idUsuario
+router.get('/usuario/:idUsuario', async (req, res) => {
   try {
-    const reservas = await Reserva.findAll({ where: { usuario_id: req.params.usuario_id } });
+    const reservas = await Reserva.findAll({ where: { id_usuario: req.params.idUsuario } });
     res.json(reservas);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/reservas/propiedad/:idPropiedad
+router.get('/propiedad/:idPropiedad', async (req, res) => {
+  try {
+    const reservas = await Reserva.findAll({ where: { id_propiedad: req.params.idPropiedad } });
+    res.json(reservas);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/reservas/:id
+router.get('/:id', async (req, res) => {
+  try {
+    const reserva = await Reserva.findByPk(req.params.id);
+    if (!reserva) return res.status(404).json({ error: 'Reserva no encontrada' });
+    res.json(reserva);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -26,8 +46,8 @@ router.get('/usuario/:usuario_id', async (req, res) => {
 // POST /api/reservas
 router.post('/', async (req, res) => {
   try {
-    const nueva = await Reserva.create(req.body);
-    res.status(201).json(nueva);
+    const nuevo = await Reserva.create(req.body);
+    res.status(201).json(nuevo);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -45,10 +65,23 @@ router.put('/:id', async (req, res) => {
   }
 });
 
+// PATCH /api/reservas/:id/estado
+router.patch('/:id/estado', async (req, res) => {
+  try {
+    const { estado } = req.body;
+    const reserva = await Reserva.findByPk(req.params.id);
+    if (!reserva) return res.status(404).json({ error: 'Reserva no encontrada' });
+    await reserva.update({ estado });
+    res.json(reserva);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // DELETE /api/reservas/:id
 router.delete('/:id', async (req, res) => {
   try {
-    await Reserva.destroy({ where: { id: req.params.id } });
+    await Reserva.destroy({ where: { id_reserva: req.params.id } });
     res.json({ mensaje: 'Reserva eliminada' });
   } catch (err) {
     res.status(500).json({ error: err.message });

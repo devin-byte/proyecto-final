@@ -1,27 +1,34 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../db/connection");
 
-const Reserva = sequelize.define('Reserva',{
-    id: { type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true
-    },
-    usuario_id: { type: DataTypes.INTEGER,
-        allowNull: false
-    },
-    propiedad_id: { type: DataTypes.INTEGER,
-        allowNull: false
-    },
-    fecha_reserva: { type: DataTypes.DATE,
-        allowNull: false
-    },
-    estado: {
-      type: DataTypes.ENUM('pendiente', 'confirmada', 'cancelada'),
-      defaultValue: 'pendiente',
-    },
+const Reserva = sequelize.define('Reserva', {
+  id_reserva: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
   },
-  { tableName: 'reservas',
-    timestamps: true
+  id_usuario: {
+    type: DataTypes.INTEGER,
+    allowNull: false
+  },
+  id_propiedad: {
+    type: DataTypes.INTEGER,
+    allowNull: false
+  },
+  fecha_reserva: {
+    type: DataTypes.DATE,
+    defaultValue: DataTypes.NOW
+  },
+  estado: {
+    type: DataTypes.ENUM('Pendiente', 'Aprobada', 'Rechazada', 'Cancelada', 'Completada'),
+    defaultValue: 'Pendiente'
+  },
+  observaciones: {
+    type: DataTypes.TEXT
+  }
+}, {
+  tableName: 'reservas',
+  timestamps: false
 });
 
 module.exports = Reserva;
