@@ -24,7 +24,7 @@ export default function Home() {
       </header>
 
       {/* Bienvenida */}
-      <section className="bg-blue-900 text-white py-24 px-6">
+      <section className="bg-blue-900 text-white py-15 px-6">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-blue-200 mb-4">
             ENCUENTRA EL LUGAR IDEAL PARA TI
@@ -102,7 +102,11 @@ export default function Home() {
 
           <div className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              Imagen de propiedad
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3_h_cCp0BBZTft24Fmeq6T7JaT0gHcvdfuNX84eUayw&s=10"
+                alt="Casa familiar"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="p-5">
               <span className="text-sm text-blue-800 font-semibold">
@@ -122,7 +126,11 @@ export default function Home() {
 
           <div className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              Imagen de propiedad
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZmW-UgR2i93xyg29CXXKFyWES6Z7oigfSM8y35kTBv7u5w4rAdrY0wFk&s=10"
+                alt="Casa familiar"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="p-5">
               <span className="text-sm text-blue-800 font-semibold">
@@ -142,7 +150,11 @@ export default function Home() {
 
           <div className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              Imagen de propiedad
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF60qNFVQTtADTH6xq5L8bGxBVTuvOxZs5zhaqYQH4KA&s"
+                alt="Casa familiar"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="p-5">
               <span className="text-sm text-blue-800 font-semibold">
