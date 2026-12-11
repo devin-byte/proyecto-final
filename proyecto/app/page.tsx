@@ -1,5 +1,49 @@
 
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface Propiedad {
+  id_propiedad: number;
+  titulo: string;
+  precio: number | string;
+  ubicacion: string;
+  imagen_url: string | null;
+  descripcion: string | null;
+  TipoPropiedad?: {
+    nombre_tipo: string;
+  };
+}
+
 export default function Home() {
+  const [propiedades, setPropiedades] = useState<Propiedad[]>([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const obtenerPropiedades = async () => {
+      try {
+        const respuesta = await fetch(
+          "http://localhost:3001/api/propiedades"
+        );
+
+        if (!respuesta.ok) {
+          throw new Error("No se pudieron obtener las propiedades");
+        }
+
+        const datos = await respuesta.json();
+        setPropiedades(datos);
+      } catch (error) {
+        console.error("Error al cargar propiedades:", error);
+        setError("No se pudieron cargar las propiedades.");
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    obtenerPropiedades();
+  }, []);
+
   return (
     <main className="min-h-screen bg-gray-50">
 
@@ -98,81 +142,66 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {cargando && (
+          <p className="text-center text-gray-500">
+            Cargando propiedades...
+          </p>
+        )}
 
-          <div className="bg-white rounded-xl shadow-md overflow-hidden">
-            <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3_h_cCp0BBZTft24Fmeq6T7JaT0gHcvdfuNX84eUayw&s=10"
-                alt="Casa familiar"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-5">
-              <span className="text-sm text-blue-800 font-semibold">
-                Casa
-              </span>
-              <h3 className="text-xl font-bold text-gray-900 mt-2">
-                Casa familiar
-              </h3>
-              <p className="text-gray-500 mt-2">
-                Tegucigalpa, Honduras
-              </p>
-              <p className="text-blue-900 font-bold text-xl mt-4">
-                L. 2,500,000
-              </p>
-            </div>
+        {error && (
+          <p className="text-center text-red-600">
+            {error}
+          </p>
+        )}
+
+        {!cargando && !error && propiedades.length === 0 && (
+          <p className="text-center text-gray-500">
+            No hay propiedades disponibles actualmente.
+          </p>
+        )}
+
+        {!cargando && !error && propiedades.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {propiedades.map((propiedad) => (
+              <div
+                key={propiedad.id_propiedad}
+                className="bg-white rounded-xl shadow-md overflow-hidden"
+              >
+                <div className="h-48 bg-blue-100 flex items-center justify-center">
+                  {propiedad.imagen_url ? (
+                    <img
+                      src={propiedad.imagen_url}
+                      alt={propiedad.titulo}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-blue-900">
+                      Sin imagen disponible
+                    </span>
+                  )}
+                </div>
+
+                <div className="p-5">
+                  <span className="text-sm text-blue-800 font-semibold">
+                    {propiedad.TipoPropiedad?.nombre_tipo || "Propiedad"}
+                  </span>
+
+                  <h3 className="text-xl font-bold text-gray-900 mt-2">
+                    {propiedad.titulo}
+                  </h3>
+
+                  <p className="text-gray-500 mt-2">
+                    {propiedad.ubicacion}
+                  </p>
+
+                  <p className="text-blue-900 font-bold text-xl mt-4">
+                    L. {Number(propiedad.precio).toLocaleString("es-HN")}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
-
-          <div className="bg-white rounded-xl shadow-md overflow-hidden">
-            <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZmW-UgR2i93xyg29CXXKFyWES6Z7oigfSM8y35kTBv7u5w4rAdrY0wFk&s=10"
-                alt="Casa familiar"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-5">
-              <span className="text-sm text-blue-800 font-semibold">
-                Apartamento
-              </span>
-              <h3 className="text-xl font-bold text-gray-900 mt-2">
-                Apartamento moderno
-              </h3>
-              <p className="text-gray-500 mt-2">
-                San Pedro Sula, Honduras
-              </p>
-              <p className="text-blue-900 font-bold text-xl mt-4">
-                L. 1,800,000
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-md overflow-hidden">
-            <div className="h-48 bg-blue-100 flex items-center justify-center text-blue-900">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF60qNFVQTtADTH6xq5L8bGxBVTuvOxZs5zhaqYQH4KA&s"
-                alt="Casa familiar"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-5">
-              <span className="text-sm text-blue-800 font-semibold">
-                Terreno
-              </span>
-              <h3 className="text-xl font-bold text-gray-900 mt-2">
-                Terreno residencial
-              </h3>
-              <p className="text-gray-500 mt-2">
-                Valle de Ángeles, Honduras
-              </p>
-              <p className="text-blue-900 font-bold text-xl mt-4">
-                L. 950,000
-              </p>
-            </div>
-          </div>
-
-        </div>
+        )}
       </section>
 
       {/* Nosotros */}
@@ -180,6 +209,7 @@ export default function Home() {
         <h2 className="text-3xl font-bold text-gray-900 mb-4">
           Sobre PROPROP
         </h2>
+
         <p className="max-w-2xl mx-auto text-gray-600">
           Somos una plataforma diseñada para facilitar la búsqueda
           y gestión de propiedades inmobiliarias.
@@ -189,9 +219,11 @@ export default function Home() {
       {/* Pie de página */}
       <footer id="contacto" className="bg-blue-950 text-white py-8 px-6 text-center">
         <h2 className="text-xl font-bold mb-2">PROPROP</h2>
+
         <p className="text-blue-200">
           Encuentra el lugar ideal para ti.
         </p>
+
         <p className="text-sm text-blue-300 mt-4">
           © 2026 PROPROP. Todos los derechos reservados.
         </p>
@@ -200,4 +232,3 @@ export default function Home() {
     </main>
   );
 }
-

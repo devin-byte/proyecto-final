@@ -13,6 +13,7 @@ const usuariosRoutes = require('./routes/usuarios');
 const propiedadesRoutes = require('./routes/propiedades');
 const tiposPropiedadRoutes = require('./routes/tiposPropiedad');
 
+// Cargar modelos
 require('./models/Favorito');
 require('./models/Reserva');
 require('./models/Contacto');
@@ -22,14 +23,25 @@ require('./models/DocumentoFinanciero');
 require('./models/ImagenPropiedad');
 require('./models/Rol');
 require('./models/Usuario');
-require('./models/TipoPropiedad');
-require('./models/Propiedad');
+
+const TipoPropiedad = require('./models/TipoPropiedad');
+const Propiedad = require('./models/Propiedad');
+
+// Relaciones entre los modelos
+TipoPropiedad.hasMany(Propiedad, {
+    foreignKey: 'id_tipo'
+});
+
+Propiedad.belongsTo(TipoPropiedad, {
+    foreignKey: 'id_tipo'
+});
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+// Rutas de la API
 app.use('/api/favoritos', favoritosRoutes);
 app.use('/api/reservas', reservasRoutes);
 app.use('/api/contactos', contactosRoutes);
@@ -42,17 +54,17 @@ app.use('/api/propiedades', propiedadesRoutes);
 app.use('/api/tipos-propiedad', tiposPropiedadRoutes);
 
 app.get('/', (req, res) => {
-  res.send('Backend funcionando correctamente');
+    res.send('Backend funcionando correctamente');
 });
 
 const PORT = process.env.PORT || 3001;
 
 conectarDB().then(() => {
-  sequelize.sync()
-    .then(() => console.log('Tablas sincronizadas'))
-    .catch((err) => console.error('Error al sincronizar: ', err));
+    sequelize.sync()
+        .then(() => console.log('Tablas sincronizadas'))
+        .catch((err) => console.error('Error al sincronizar: ', err));
 
-  app.listen(PORT, () => {
-    console.log(`Backend corriendo en puerto ${PORT}`);
-  });
+    app.listen(PORT, () => {
+        console.log(`Backend corriendo en puerto ${PORT}`);
+    });
 });
