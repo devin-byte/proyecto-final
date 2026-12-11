@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-// Registrar un usuario
+// Registrar un usuario normal (Cliente)
 router.post('/', async (req, res) => {
     try {
         const { nombres, apellidos, correo, contrasena, telefono } = req.body;
@@ -77,6 +77,74 @@ router.post('/', async (req, res) => {
     } catch (error) {
         res.status(500).json({
             mensaje: 'Error al registrar el usuario',
+            error: error.message
+        });
+    }
+});
+
+// Crear usuario administrador
+router.post('/admin', async (req, res) => {
+    try {
+        const {
+            nombres,
+            apellidos,
+            correo,
+            contrasena,
+            telefono
+        } = req.body;
+
+        if (!nombres || !apellidos || !correo || !contrasena) {
+            return res.status(400).json({
+                mensaje: 'Complete todos los campos obligatorios'
+            });
+        }
+
+        const usuarioExistente = await Usuario.findOne({
+            where: { correo }
+        });
+
+        if (usuarioExistente) {
+            return res.status(400).json({
+                mensaje: 'Este correo ya está registrado'
+            });
+        }
+
+        const rolAdmin = await Rol.findOne({
+            where: { nombre_rol: 'Administrador' }
+        });
+
+        if (!rolAdmin) {
+            return res.status(400).json({
+                mensaje: 'No se encontró el rol Administrador'
+            });
+        }
+
+        const contrasenaCifrada = await bcrypt.hash(contrasena, 10);
+
+        const nuevoAdmin = await Usuario.create({
+            id_rol: rolAdmin.id_rol,
+            nombres,
+            apellidos,
+            correo,
+            contrasena: contrasenaCifrada,
+            telefono,
+            estado: 'Activo'
+        });
+
+        res.status(201).json({
+            mensaje: 'Administrador creado correctamente',
+            usuario: {
+                id_usuario: nuevoAdmin.id_usuario,
+                nombres: nuevoAdmin.nombres,
+                apellidos: nuevoAdmin.apellidos,
+                correo: nuevoAdmin.correo,
+                rol: 'Administrador'
+            }
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            mensaje: 'Error al crear administrador',
             error: error.message
         });
     }

@@ -1,3 +1,4 @@
+
 const express = require('express');
 const cors = require('cors');
 const { sequelize, conectarDB } = require('./db/connection');
@@ -21,13 +22,23 @@ require('./models/Cuota');
 require('./models/Pago');
 require('./models/DocumentoFinanciero');
 require('./models/ImagenPropiedad');
-require('./models/Rol');
-require('./models/Usuario');
+
+const Rol = require('./models/Rol');
+const Usuario = require('./models/Usuario');
 
 const TipoPropiedad = require('./models/TipoPropiedad');
 const Propiedad = require('./models/Propiedad');
 
-// Relaciones entre los modelos
+// Relaciones entre Usuario y Rol
+Rol.hasMany(Usuario, {
+    foreignKey: 'id_rol'
+});
+
+Usuario.belongsTo(Rol, {
+    foreignKey: 'id_rol'
+});
+
+// Relaciones entre TipoPropiedad y Propiedad
 TipoPropiedad.hasMany(Propiedad, {
     foreignKey: 'id_tipo'
 });
