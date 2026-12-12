@@ -300,7 +300,7 @@ export default function Home() {
             <a href="#propiedades" className="hover:text-blue-900">Propiedades</a>
             <a href="#nosotros" className="hover:text-blue-900">Nosotros</a>
 
-            {/* Contacto directo a WhatsApp */}
+            {/*WhatsApp */}
             <a
               href="https://wa.me/50488487840?text=Hola,%20quisiera%20obtener%20mas%20informacion%20sobre%20las%20propiedades%20disponibles."
               target="_blank"
